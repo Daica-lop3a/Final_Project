@@ -60,5 +60,13 @@ Network credentials (Wi-Fi SSID, password) and the server URL are decoupled into
 
 ## 🛠️ Helper Utilities
 
-- [`iot_bridge.ps1`](iot_bridge.ps1) / [`iot_bridge.py`](iot_bridge.py): USB Serial-to-HTTP bridge for fallback demonstrations when local Wi-Fi is unavailable.
-- [`simulate_test.ps1`](simulate_test.ps1): Automated telemetry simulator generating mock fill-level readings for API and dashboard verification.
+### ⚠️ Lưu ý quan trọng về `iot_bridge.py` (Exam Lab Environment Notice):
+- [`iot_bridge.py`](iot_bridge.py) là **công cụ tuỳ chọn (optional fallback)** dùng để đọc dữ liệu Serial từ cổng USB và chuyển tiếp thành HTTP POST, ban đầu thiết kế cho các dòng bo mạch **không có kết nối Wi-Fi** (như Arduino Uno).
+- Script này yêu cầu môi trường **Python 3** cùng thư viện bên ngoài `pyserial` và `requests` (`pip install pyserial requests`).
+- **Trên máy phòng thi/thực hành (không cài sẵn Python):** Dự án **KHÔNG CẦN** chạy tệp này vì bo mạch chính thức **ESP32 NodeMCU đã tự động gửi thẳng gói tin viễn trắc qua Wi-Fi** tới máy chủ Tomcat (`/SmartWaste/api/bin/update-fill`).
+- Nếu trong trường hợp phòng thi không có Wi-Fi và buộc phải dùng cáp USB để nạp số liệu trực tiếp vào máy tính thi, hãy dùng [`iot_bridge.ps1`](iot_bridge.ps1) (sử dụng PowerShell thuần và .NET `System.IO.Ports.SerialPort`, chạy trực tiếp trên Windows mà không cần cài đặt Python hay bất kỳ thư viện ngoài nào).
+
+### Danh mục công cụ phụ trợ:
+- [`iot_bridge.ps1`](iot_bridge.ps1): Cầu nối USB Serial sang HTTP bằng PowerShell thuần (không phụ thuộc Python, sẵn sàng cho môi trường máy thi).
+- [`iot_bridge.py`](iot_bridge.py): Cầu nối USB Serial sang HTTP bằng Python (chỉ là công cụ tuỳ chọn tham khảo cho bo không có Wi-Fi).
+- [`simulate_test.ps1`](simulate_test.ps1): Kịch bản PowerShell giả lập viễn trắc IoT tự động (bắn các giá trị mức rác ngẫu nhiên hoặc theo kịch bản để kiểm thử API và giao diện Dashboard mà không cần phần cứng thực tế).

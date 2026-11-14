@@ -1,6 +1,12 @@
 """
-SmartWaste - Arduino Serial to Web HTTP Bridge (Python)
+SmartWaste - Serial to Web HTTP Bridge (Python)
 Requirements: pip install pyserial requests
+
+[IMPORTANT NOTICE]:
+This script is an OPTIONAL fallback utility for microcontroller boards lacking Wi-Fi (such as legacy Arduino Uno).
+The official SmartWaste ESP32 firmware communicates directly with Tomcat over Wi-Fi, so this script is NOT needed.
+Lab/exam machines without Python installed do not need this script.
+For offline USB forwarding without Python, use 'iot_bridge.ps1' (native PowerShell).
 """
 
 import time

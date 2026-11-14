@@ -19,7 +19,8 @@ Final_Project/
 │   │   ├── SmartWaste_ESP32.ino
 │   │   └── secrets.example.h # Mẫu cấu hình Wi-Fi và server endpoint (bảo mật)
 │   ├── README.md             # Hướng dẫn đấu nối và nạp firmware ESP32
-│   ├── iot_bridge.ps1        # Cầu nối USB Serial dự phòng
+│   ├── iot_bridge.ps1        # Cầu nối USB Serial dự phòng (PowerShell, không cần Python)
+│   ├── iot_bridge.py         # Cầu nối USB Serial tuỳ chọn (Python - chỉ cho bo không có Wi-Fi)
 │   └── simulate_test.ps1     # Giả lập viễn trắc IoT tự động
 ├── test/                     # Kiểm thử đơn vị (Unit Tests)
 ├── nbproject/                # Cấu hình dự án NetBeans
@@ -64,10 +65,14 @@ Final_Project/
 
 ## 📡 Cấu hình viễn trắc IoT (ESP32 Firmware)
 
-- Bản sketch chính thức: [`iot/SmartWaste_ESP32/SmartWaste_ESP32.ino`](iot/SmartWaste_ESP32/SmartWaste_ESP32.ino).
+- **Bản sketch chính thức:** [`iot/SmartWaste_ESP32/SmartWaste_ESP32.ino`](iot/SmartWaste_ESP32/SmartWaste_ESP32.ino).
 - Bản sketch cũ trùng lặp (Arduino Uno) đã được loại bỏ để thống nhất cấu trúc.
-- Thông tin mạng (SSID, mật khẩu Wi-Fi, URL máy chủ) được tách riêng vào `secrets.h`.
-- Để nạp code:
+- **Cơ chế gửi dữ liệu:** Mạch ESP32 gửi gói tin HTTP POST trực tiếp qua Wi-Fi về Tomcat (`/SmartWaste/api/bin/update-fill`).
+- **Lưu ý về môi trường máy phòng thi:**
+  - `iot/iot_bridge.py` là **công cụ tuỳ chọn** ban đầu dùng làm cầu nối Serial sang HTTP cho các bo mạch không có Wi-Fi, yêu cầu cài đặt Python và thư viện `pyserial`, `requests`.
+  - Trên **máy phòng thi (không cài Python)**: Dự án **hoàn toàn không cần đến `iot_bridge.py`** vì ESP32 truyền dữ liệu độc lập qua sóng Wi-Fi.
+  - Nếu cần giả lập dữ liệu trên máy thi mà không có phần cứng, có thể chạy kịch bản PowerShell có sẵn [`iot/simulate_test.ps1`](iot/simulate_test.ps1).
+- **Để nạp code:**
   1. Sao chép `iot/SmartWaste_ESP32/secrets.example.h` thành `secrets.h`.
   2. Điền SSID, mật khẩu Wi-Fi và IP máy chủ Tomcat.
   3. Mở bằng Arduino IDE, cài ESP32 Board package và nạp vào ESP32.
