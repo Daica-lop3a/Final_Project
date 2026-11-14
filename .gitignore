@@ -5,6 +5,10 @@ dist/
 # NetBeans private user properties
 nbproject/private/
 
+# IoT credentials and local secrets (do NOT commit to git)
+secrets.h
+**/secrets.h
+
 # Microsoft Office temporary files
 ~$*
 

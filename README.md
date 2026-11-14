@@ -14,7 +14,13 @@ Final_Project/
 ├── src/                      # Mã nguồn Java chính (Controllers, DAOs, Models, Filters, Utils)
 ├── web/                      # Giao diện Web (JSP views, CSS, JavaScript, assets, WEB-INF, web.xml)
 ├── lib/                      # Các thư viện phụ thuộc (JARs: JSTL, JDBC SQL Server, ...)
-├── iot/                      # Mã nguồn vi điều khiển / telemetry IoT (ESP8266/ESP32, HC-SR04)
+├── iot/                      # Phân hệ vi điều khiển IoT & Telemetry
+│   ├── SmartWaste_ESP32/     # Firmware chính thức duy nhất (ESP32 + HC-SR04 gửi HTTP Wi-Fi)
+│   │   ├── SmartWaste_ESP32.ino
+│   │   └── secrets.example.h # Mẫu cấu hình Wi-Fi và server endpoint (bảo mật)
+│   ├── README.md             # Hướng dẫn đấu nối và nạp firmware ESP32
+│   ├── iot_bridge.ps1        # Cầu nối USB Serial dự phòng
+│   └── simulate_test.ps1     # Giả lập viễn trắc IoT tự động
 ├── test/                     # Kiểm thử đơn vị (Unit Tests)
 ├── nbproject/                # Cấu hình dự án NetBeans
 ├── docs/                     # Toàn bộ tài liệu hướng dẫn và báo cáo
@@ -29,7 +35,7 @@ Final_Project/
 ├── 02_sample_data.sql        # Kịch bản dữ liệu mẫu chuẩn hóa
 ├── 03_test_queries.sql       # Kịch bản truy vấn kiểm thử CSDL
 ├── build.xml                 # Cấu hình build Ant / NetBeans
-└── .gitignore                # Bỏ qua build/, dist/, private/ và file tạm
+└── .gitignore                # Bỏ qua build/, dist/, secrets.h, private/ và file tạm
 ```
 
 ---
@@ -54,4 +60,16 @@ Final_Project/
    - Independent Auditor: `auditor@smartwaste.com`
    - Campus Citizen: `citizen1@smartwaste.com`
 
-Chi tiết xem tại thư mục [`docs/`](docs/).
+---
+
+## 📡 Cấu hình viễn trắc IoT (ESP32 Firmware)
+
+- Bản sketch chính thức: [`iot/SmartWaste_ESP32/SmartWaste_ESP32.ino`](iot/SmartWaste_ESP32/SmartWaste_ESP32.ino).
+- Bản sketch cũ trùng lặp (Arduino Uno) đã được loại bỏ để thống nhất cấu trúc.
+- Thông tin mạng (SSID, mật khẩu Wi-Fi, URL máy chủ) được tách riêng vào `secrets.h`.
+- Để nạp code:
+  1. Sao chép `iot/SmartWaste_ESP32/secrets.example.h` thành `secrets.h`.
+  2. Điền SSID, mật khẩu Wi-Fi và IP máy chủ Tomcat.
+  3. Mở bằng Arduino IDE, cài ESP32 Board package và nạp vào ESP32.
+
+Chi tiết xem tại thư mục [`docs/`](docs/) và [`iot/`](iot/).
