@@ -46,12 +46,15 @@ Final_Project/
 1. **Cơ sở dữ liệu (Database)**: Chạy lần lượt các script SQL theo thứ tự:
    - `01_schema.sql` (Tạo bảng & quan hệ)
    - `02_sample_data.sql` (Chèn dữ liệu mẫu & 8 tài khoản mẫu)
-2. **Khởi chạy ứng dụng**:
+2. **Cấu hình CSDL (Ngoại lệ khi chuyển máy)**:
+   - Dự án đang giữ cấu hình mặc định: **User `sa` / Mật khẩu `12345`** (cổng `1433`).
+   - Nếu máy chấm/máy cá nhân dùng mật khẩu hoặc instance khác, hãy chỉnh sửa tại [`src/java/dao/DBContext.java`](src/java/dao/DBContext.java) theo [hướng dẫn đổi cấu hình CSDL](#-cấu-hình-kết-nối-csdl-khi-chạy-trên-máy-khác-database-credentials) bên dưới trước khi build.
+3. **Khởi chạy ứng dụng**:
    - Mở dự án bằng **NetBeans IDE 8.2 / Apache NetBeans 12+**.
    - Cấu hình server **Apache Tomcat 9.0.x**.
    - Chuột phải vào project chọn **Clean and Build** (các thư mục `build/` và `dist/` sẽ tự động được sinh khi build).
    - Chọn **Run**.
-3. **Tài khoản đăng nhập mẫu (Mật khẩu: `123456`)**:
+4. **Tài khoản đăng nhập mẫu (Mật khẩu: `123456`)**:
    - Super Admin: `superadmin@smartwaste.com`
    - Campus Admin: `admin@smartwaste.com`
    - Area Manager: `manager@smartwaste.com`
@@ -60,6 +63,32 @@ Final_Project/
    - Field Technician: `tech@smartwaste.com`
    - Independent Auditor: `auditor@smartwaste.com`
    - Campus Citizen: `citizen1@smartwaste.com`
+
+---
+
+## 🗄️ Cấu hình kết nối CSDL khi chạy trên máy khác (Database Credentials)
+
+Toàn bộ kết nối Microsoft SQL Server được quản trị tập trung tại duy nhất một tệp:
+👉 **[`src/java/dao/DBContext.java`](src/java/dao/DBContext.java)**
+
+Bản demo hiện giữ thông số mặc định để chạy nhanh trên máy thực hành:
+```java
+private static final String URL =
+    "jdbc:sqlserver://localhost:1433;databaseName=SmartWasteDB";
+private static final String USER = "sa";
+private static final String PASS = "12345";
+```
+
+### 📝 Các bước thay đổi khi triển khai sang máy khác:
+1. Mở tệp [`src/java/dao/DBContext.java`](src/java/dao/DBContext.java).
+2. Điều chỉnh các hằng số cho khớp với cấu hình máy chủ SQL Server của máy bạn:
+   - **`USER`**: Tên tài khoản SQL Server (mặc định: `"sa"`).
+   - **`PASS`**: Mật khẩu SQL Server (mặc định: `"12345"`, sửa thành mật khẩu sa trên máy của bạn).
+   - **`URL`**: Chuỗi kết nối JDBC:
+     - Cổng mặc định 1433: `"jdbc:sqlserver://localhost:1433;databaseName=SmartWasteDB"`
+     - Cổng tùy chỉnh (ví dụ 14330): `"jdbc:sqlserver://localhost:14330;databaseName=SmartWasteDB"`
+     - SQL Server Express instance: `"jdbc:sqlserver://localhost;instanceName=SQLEXPRESS;databaseName=SmartWasteDB"`
+3. **Lưu tệp** và thực hiện **Clean and Build** lại dự án trên NetBeans trước khi bấm **Run**.
 
 ---
 

@@ -35,6 +35,14 @@ This `docs/` folder contains the complete, official 5-part project documentation
 
 ---
 
+## 🗄️ Database Connection Settings (SQL Server)
+
+- **Tệp cấu hình:** [`src/java/dao/DBContext.java`](../src/java/dao/DBContext.java)
+- **Thông số mặc định:** User: `sa` | Password: `12345` | Database: `SmartWasteDB` | Port: `1433`
+- **Cách đổi khi chạy máy khác:** Mở `DBContext.java`, sửa giá trị hằng số `USER`, `PASS` (hoặc `URL` nếu dùng cổng/instance khác) cho khớp với máy đích, sau đó chạy Clean and Build lại dự án trên NetBeans.
+
+---
+
 ## 👥 Verified Sample Accounts (All Passwords: `123456`)
 
 | Role Code | Role Name | Sample Email | Default Password | Primary Scope |

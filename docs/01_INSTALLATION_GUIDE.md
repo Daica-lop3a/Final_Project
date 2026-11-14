@@ -46,31 +46,32 @@ SmartWaste/
 File cấu hình kết nối nằm tại:
 `src/java/dao/DBContext.java`
 
-Kiểm tra thông số cấu hình cổng, tài khoản `sa` và mật khẩu cho khớp với máy cá nhân của bạn:
+Dự án giữ cấu hình mặc định (`sa` / `12345`) để chạy ngay trên máy demo. Khi chuyển sang máy khác, bạn có thể kiểm tra và thay đổi:
 
 ```java
 package dao;
 
 import java.sql.Connection;
 import java.sql.DriverManager;
+import java.sql.SQLException;
 
 public class DBContext {
-    private static final String SERVER_NAME = "localhost";
-    private static final String PORT_NUMBER = "1433";
-    private static final String DATABASE_NAME = "SmartWasteDB";
-    private static final String USER_ID = "sa";       // Tên đăng nhập SQL Server
-    private static final String PASSWORD = "12345";   // Mật khẩu SQL Server của máy bạn
+    private static final String URL =
+        "jdbc:sqlserver://localhost:1433;databaseName=SmartWasteDB";
+    private static final String USER = "sa";       // Tên đăng nhập SQL Server (đổi nếu cần)
+    private static final String PASS = "12345";    // Mật khẩu SQL Server (đổi theo mật khẩu sa của máy bạn)
 
-    public static Connection getConnection() throws Exception {
-        String url = "jdbc:sqlserver://" + SERVER_NAME + ":" + PORT_NUMBER 
-                   + ";databaseName=" + DATABASE_NAME;
-        Class.forName("com.microsoft.sqlserver.jdbc.SQLServerDriver");
-        return DriverManager.getConnection(url, USER_ID, PASSWORD);
+    public static Connection getConnection() throws SQLException {
+        return DriverManager.getConnection(URL, USER, PASS);
     }
 }
 ```
 
-> **Lưu ý:** Thư viện `mssql-jdbc-9.4.1.jre8.jar` hoặc `sqljdbc4.jar` đã được đính kèm sẵn trong thư mục `web/WEB-INF/lib/` của dự án.
+> **Hướng dẫn đổi khi chạy máy khác:**
+> - Nếu mật khẩu `sa` trên máy của bạn khác `12345`, hãy sửa giá trị hằng số `PASS`.
+> - Nếu SQL Server chạy cổng khác (ví dụ `14330`) hoặc instance khác (ví dụ `SQLEXPRESS`), hãy sửa hằng số `URL`.
+> - Thư viện JDBC driver `sqljdbc4.jar` đã được đính kèm sẵn trong `lib/` và `web/WEB-INF/lib/`.
+> - Sau khi sửa tệp, hãy chạy **Clean and Build** lại trên NetBeans trước khi chạy ứng dụng.
 
 ---
 
