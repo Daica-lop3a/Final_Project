@@ -30,6 +30,8 @@ This `docs/` folder contains the complete, official 5-part project documentation
 | [`03_DATABASE_SCHEMA_ERD.md`](03_DATABASE_SCHEMA_ERD.md) | **Database Schema & Data Dictionary** | Complete description of all 18 database tables, primary/foreign keys, integrity constraints, and Mermaid ERD diagram. |
 | [`04_DEMO_SCRIPT.md`](04_DEMO_SCRIPT.md) | **Step-by-Step Defense Demo Script** | Detailed click-by-click walkthrough for the final presentation, highlighting real-time IoT influx and automatic dispatch. |
 | [`05_TEST_CASES_REPORT.md`](05_TEST_CASES_REPORT.md) | **Comprehensive Test Cases Report** | Formal QA test report covering 30+ test cases across authentication, CRUD, telemetry, data validation, and security. |
+| [`report/SmartWaste_FinalReport.docx`](report/SmartWaste_FinalReport.docx) | **Final Project Report** | Complete final report document. |
+| [`images/`](images/) | **Diagrams & Visual Assets** | Architectural diagrams, workflow schemas, and measurement principle illustrations. |
 
 ---
 

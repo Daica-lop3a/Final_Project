@@ -1,0 +1,13 @@
+# NetBeans build & distribution directories
+build/
+dist/
+
+# NetBeans private user properties
+nbproject/private/
+
+# Microsoft Office temporary files
+~$*
+
+# Operating System temporary files
+.DS_Store
+Thumbs.db
