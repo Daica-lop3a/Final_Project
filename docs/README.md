@@ -37,9 +37,9 @@ This `docs/` folder contains the complete, official 5-part project documentation
 
 ## 🗄️ Database Connection Settings (SQL Server)
 
-- **Tệp cấu hình:** [`src/java/dao/DBContext.java`](../src/java/dao/DBContext.java)
-- **Thông số mặc định:** User: `sa` | Password: `12345` | Database: `SmartWasteDB` | Port: `1433`
-- **Cách đổi khi chạy máy khác:** Mở `DBContext.java`, sửa giá trị hằng số `USER`, `PASS` (hoặc `URL` nếu dùng cổng/instance khác) cho khớp với máy đích, sau đó chạy Clean and Build lại dự án trên NetBeans.
+- **Configuration File:** [`src/java/dao/DBContext.java`](../src/java/dao/DBContext.java)
+- **Default Parameters:** User: `sa` | Password: `12345` | Database: `SmartWasteDB` | Port: `1433`
+- **Adapting for Different Environments:** Open `DBContext.java`, adjust the `USER`, `PASS` constants (or `URL` for custom port/instance) to match the host machine, then perform Clean and Build in NetBeans before running.
 
 ---
 
